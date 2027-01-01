@@ -9,7 +9,8 @@ addEventListener('pageshow',()=>{
    const state=JSON.parse(localStorage.getItem(a.dataset.save))
    const n=state?.completed?.length??state?.rounds?.filter(x=>x.won).length??0
    a.classList.toggle('done',n===3)
-   a.querySelector('span').textContent=(n===3?'✓ ':'')+n+' / 3'
+   const begun=n===0&&state?.historyMoves?.length>0
+   a.querySelector('span').textContent=begun?'angefangen':(n===3?'✓ ':'')+n+' / 3'
   }catch{}
  }
 })

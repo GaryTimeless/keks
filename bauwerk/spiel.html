@@ -115,10 +115,54 @@ main{position:relative}
 .lane.away .worker{opacity:0}
 .lane.away .request:after{content:"";position:absolute;bottom:2px;left:30%;width:40%;height:8px;background:#a5733526;border-radius:50%}
 @media(max-height:700px){.runner{width:58px;height:74px}}
-.select-stage{display:inline-block;text-decoration:none;color:white;line-height:1.15}.select-stage:hover{text-decoration:underline} .select-stage:focus-visible{outline:2px solid gold}</style>
+.select-stage{display:inline-flex;align-items:center;min-height:44px;margin:-9px 0 -7px;text-decoration:none;color:white;line-height:1.15}.select-stage:hover{text-decoration:underline} .select-stage:focus-visible{outline:2px solid gold}
+#country:after{content:'\00a0▾';font-size:1.35em;line-height:0}
+#title{pointer-events:none}
+/* Lesbarkeit: größere Schrift in Feldern mit fester Höhe. Die Spielfläche bleibt gleich hoch. */
+#country{font-size:12px;letter-spacing:.6px;box-shadow:0 0 0 1.5px #ffffff80}
+#progress,#capacity,.queue{font-size:13px}
+.row{font-size:12px;line-height:15px}
+#message{font-size:14px}
+@media(min-width:380px){.crate b{font-size:13px}.reserve{font-size:12px}}
+@media(max-height:820px){#message{font-size:13px}}
+@media(max-height:740px){.queue{font-size:12px}.lane b,.need{font-size:13px}}
+@media(max-width:350px){.queue{font-size:9px}.lane b{font-size:11px}}
+@media(min-width:600px) and (min-height:700px){#country{font-size:13px}.queue,.reserve,.crate b,#capacity{font-size:14px}.row{font-size:13px}#message{font-size:15px}}
+/* Handy im Querformat: zwei Spalten, damit Figuren, Band und Kisten zusammen sichtbar sind. */
+@media(orientation:landscape) and (max-height:460px) and (min-width:560px){
+ main{width:min(100%,900px);align-self:stretch;min-height:calc(100svh - 44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto minmax(64px,1fr) auto auto auto;border-radius:0}
+ header{grid-area:1/1;padding-block:2px}
+ #scene{grid-area:2/1/4/2;height:auto;min-height:0}
+ #message{grid-area:4/1;font-size:13px}
+ footer{grid-area:5/1}
+ #crews{grid-area:1/2/3/3}
+ #track{grid-area:3/2}
+ #stock{grid-area:4/2/6/3;padding-block:6px;align-items:start}
+ .row{display:none}
+ strong{font-size:clamp(21px,3.3vw,29px)}
+ h1{font-size:clamp(18px,2.85vw,27px)}
+ .lane{display:flex;flex-direction:column}
+ .lane .request{flex:1;height:auto;min-height:30px}
+ #track svg{height:clamp(40px,calc(26svh - 32px),84px)}
+ .stack{height:clamp(76px,calc(36svh - 26px),118px)}
+ .crate b{font-size:12px}
+ .reserve{font-size:11px}
+ dialog{width:min(94%,620px)}
+ #village{grid-template-columns:repeat(3,1fr)}
+ #village button{height:96px}
+}
+@media(orientation:landscape) and (max-height:460px) and (min-width:560px) and (max-width:720px){
+ header,footer{padding-inline:6px;gap:4px}
+ header button{font-size:11px;padding:3px}
+ #crews,#stock{gap:4px;padding-inline:6px}
+ .lane,.crate b,.lane b{font-size:11px}
+ .crate b{padding-inline:3px}
+ .reserve,.queue{font-size:10px}
+ .reserve .item{width:19px}
+}</style>
 <main>
 <header><strong>BAU<span>WERK</span></strong><button id="sound">Ton aus</button><button id="map">Dorf 0/3</button><button id="help" aria-label="Spielregeln">?</button></header>
-<section id="scene"><div id="art"></div><div class="flock" aria-hidden="true"><svg viewBox="0 0 20 9"><path d="M0 1 Q7 0 10 6Q14 1 20 1Q14 3 10 9Q5 3 0 1" fill="#143d51"/></svg><svg viewBox="0 0 20 9"><path d="M0 1 Q7 0 10 6Q14 1 20 1Q14 3 10 9Q5 3 0 1" fill="#143d51"/></svg><svg viewBox="0 0 20 9"><path d="M0 1 Q7 0 10 6Q14 1 20 1Q14 3 10 9Q5 3 0 1" fill="#143d51"/></svg></div><div id="location"><a class="select-stage" aria-label="Zur Stufenauswahl" href="./"><small id="country"></small> ▾</a><h1 id="title"></h1><div class="meter"><div id="bar"></div><small id="progress"></small></div></div></section>
+<section id="scene"><div id="art"></div><div class="flock" aria-hidden="true"><svg viewBox="0 0 20 9"><path d="M0 1 Q7 0 10 6Q14 1 20 1Q14 3 10 9Q5 3 0 1" fill="#143d51"/></svg><svg viewBox="0 0 20 9"><path d="M0 1 Q7 0 10 6Q14 1 20 1Q14 3 10 9Q5 3 0 1" fill="#143d51"/></svg><svg viewBox="0 0 20 9"><path d="M0 1 Q7 0 10 6Q14 1 20 1Q14 3 10 9Q5 3 0 1" fill="#143d51"/></svg></div><div id="location"><a class="select-stage" aria-label="Zur Stufenauswahl" href="./"><small id="country"></small></a><h1 id="title"></h1><div class="meter"><div id="bar"></div><small id="progress"></small></div></div></section>
 <div id="crews"></div>
 <div id="track"><svg viewBox="0 0 320 84" preserveAspectRatio="none" aria-hidden="true">
 <defs><path id="path" d="M57 64H280a22 22 0 0 0 0-44H40a22 22 0 0 0 0 44Z" /></defs><use href="#path" fill="none" stroke="#233949" stroke-width="36"/>
@@ -397,6 +441,7 @@ const current=()=>levels[index]
 const say=t=>$('notice').textContent=t
 function beep(hz){
  if(!sound)return
+ audio??=new AudioContext()
  const osc=audio.createOscillator(),gain=audio.createGain()
  osc.frequency.value=hz
  gain.gain.value=.05
@@ -404,8 +449,8 @@ function beep(hz){
  osc.connect(gain).connect(audio.destination)
  osc.start();osc.stop(audio.currentTime+.16)
 }
-function save(){
- try{localStorage.setItem(key,JSON.stringify({index,completed:[...completed],historyMoves}))}catch{}
+function save(done=false){
+ try{localStorage.setItem(key,JSON.stringify({index,completed:[...completed,...(done&&!completed.has(index)?[index]:[])],historyMoves}))}catch{}
 }
 function load(n,moves=[]){
  clearEffects()
@@ -485,7 +530,12 @@ function scene(old,picked=[]){
  }
  belt()
 }
+// Tastatur: Der Fokus bleibt nach einem Zug auf der Kistenspalte.
+let focusCol=null
 function stock(){
+ const active=document.activeElement
+ if(active?.classList.contains('crate'))focusCol=active.dataset.col
+ else if(active!==document.body)focusCol=null
  $('stock').innerHTML=s.cols.map(([c,next],i)=>{
   if(c===undefined)return '<div class="stack">–</div>'
   return '<div class="stack">'+(next===undefined?'':'<div class="reserve">'+dot(next)+current().names[next]+'</div>')+
@@ -493,6 +543,10 @@ function stock(){
  }).join('')
  $('undo').disabled=!historyMoves.length
  $('hint').disabled=!!frames.length||won(s)
+ if(focusCol!==null&&document.activeElement===document.body){
+  const b=document.querySelector('.crate[data-col="'+focusCol+'"]:enabled')||document.querySelector('.crate:enabled')
+  if(b){b.focus({preventScroll:true});focusCol=null}
+ }
 }
 function ready(moving=false){
  if(won(s))completed.add(index)
@@ -503,9 +557,10 @@ function ready(moving=false){
  if(!moving)scene()
  stock()
  if(won(s))say(current().name+' fertig! '+(completed.size===3?'Das Dorf ist komplett.':''))
- else if(jam(s))say('Stau! Nur '+free(s)+' Plätze frei. Eine Kiste braucht 9. Nimm einen Zug zurück.')
+ else if(jam(s))say('Stau! '+(free(s)===1?'Nur 1 Platz':free(s)?'Nur '+free(s)+' Plätze':'Kein Platz')+' frei. Eine Kiste braucht 9. Nimm einen Zug zurück.')
  else if(!historyMoves.length)say(current().rule)
- else say((15-free(s))+' Teile auf dem Band. Unter jeder Figur steht, was gerade fehlt.')
+ else if(free(s)===15)say('Das Band ist leer. Wähle die nächste Kiste.')
+ else say((free(s)===14?'1 Teil':(15-free(s))+' Teile')+' auf dem Band. Unter jeder Figur steht, was gerade fehlt.')
 }
 function animate(now){
  if(!frames.length)return
@@ -534,9 +589,11 @@ $('stock').onclick=e=>{
  const src=b.getBoundingClientRect(),to=balls[0].getBoundingClientRect()
  const color=s.cols[col][0]
  fly(color,{x:src.x+src.width/2,y:src.y+src.height/2},{x:to.x+to.width/2,y:to.y+to.height/2},150)
- move(s,col,(state,picked)=>frames.push({state,picked}))
+ const end=move(s,col,(state,picked)=>frames.push({state,picked}))
  delivered=s.built.slice()
  historyMoves.push(col)
+ // Sofort sichern: Wer während der Lieferung neu lädt oder die Seite verlässt, behält den Zug.
+ save(won(end))
  for(const el of document.querySelectorAll('.mark'))el.classList.remove('mark')
  beep(265)
  stock()
@@ -545,15 +602,27 @@ $('stock').onclick=e=>{
  animationId=requestAnimationFrame(animate)
 }
 $('undo').onclick=()=>load(index,historyMoves.slice(0,-1))
-$('reset').onclick=()=>load(index)
+$('reset').onclick=()=>historyMoves.length?modal('<h2>Neu anfangen?</h2><p>Das Haus beginnt wieder von vorn. Deine bisherigen Züge gehen verloren.</p><button data-house="'+index+'" style="margin-bottom:10px">Ja, neu anfangen</button>'):load(index)
+// Tempo und Ton gelten für alle Runden und bleiben nach dem Neuladen erhalten.
+const prefsKey='reise.bauwerk.einstellungen'
+function prefs(store){
+ $('speed').textContent='Tempo '+speed+'×'
+ $('sound').textContent=sound?'Ton an':'Ton aus'
+ if(store)try{localStorage.setItem(prefsKey,JSON.stringify({speed,sound}))}catch{}
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(prefsKey))
+ speed=saved?.speed===2?2:1
+ sound=saved?.sound===true
+}catch{}
+prefs()
 $('speed').onclick=()=>{
  speed=speed===1?2:1
- $('speed').textContent='Tempo '+speed+'×'
+ prefs(true)
 }
 $('sound').onclick=()=>{
- audio??=new AudioContext()
  sound=!sound
- $('sound').textContent=sound?'Ton an':'Ton aus'
+ prefs(true)
  beep(480)
 }
 $('hint').onclick=()=>{
@@ -573,7 +642,8 @@ $('hint').onclick=()=>{
  const t=move(s,col,(_,picks)=>picks.forEach(p=>receivers.add(p.i)))
  receivers.forEach(i=>$('crews').children[i].classList.add('mark'))
  document.querySelector('[data-col="'+col+'"]').classList.add('mark')
- say('Spalte '+(col+1)+': '+current().names[color]+'. Damit baust du '+(sum(t.built)-sum(s.built))+' Abschnitte. '+free(t)+' Plätze bleiben frei.')
+ const built=sum(t.built)-sum(s.built)
+ say('Spalte '+(col+1)+': '+current().names[color]+'. Damit baust du '+(built===1?'1 Abschnitt':built?built+' Abschnitte':'noch keinen Abschnitt')+'. '+free(t)+' Plätze bleiben frei.')
 }
 function moveForReplay(state,col){return move(state,col)}
 function modal(html){
