@@ -264,6 +264,91 @@ nav h2 small{display:block;font:600 12px system-ui;letter-spacing:0;text-align:c
 #levels{gap:4px}
 #levels button{min-width:80px}
 @media(max-width:500px){#levels select{font-size:14px}#game footer button{font-size:13px;padding-inline:5px}}
+/* Spieltest K03 – F1: Im Querformat passen Städte und Knöpfe auf eine Seite */
+@media(min-width:681px) and (min-aspect-ratio:1/1){.picture{max-height:max(80px,calc(90svh - 470px));background-position:center 68%}}
+@media(min-width:681px){.ticket{display:flex;flex-direction:column}.stub{flex:1}}
+@media(min-width:761px) and (min-aspect-ratio:1/1) and (max-height:730px){#game.lab{width:min(96vw,calc(181svh - 400px))}}
+/* F7: Sitzplätze, Ortsnamen und Zähler besser lesbar */
+.seats{font-size:clamp(13px,3.6cqw,17px);padding:1px 5px}
+.lab .key small{font-size:12px}
+.line small{font-size:12px}
+@media(max-width:760px){.lab .key small{font-size:11px}}
+@media(max-width:500px){.lab .key small{display:inline}}
+/* F2: Wagen mit dem Zeichen des ersten Gastes */
+.car.next .mark{box-shadow:0 0 0 .9cqw #ffd163,0 0 0 1.4cqw #103740}
+/* F8: Platzhalter, solange ein Fahrzeugbild noch lädt */
+.car.wait{background:#fff4d866;transition:background-color 0s .25s}
+/* F6: Knöpfe ruhen, solange Gäste einsteigen */
+.busy nav button,.busy footer button{opacity:.55}
+/* F3: Niedrige Handys – Spielfeld richtet sich nach der Höhe */
+@media(max-width:760px){#game.lab{width:min(95vw,max(320px,calc(43svh - 23px)))}}
+@media(max-aspect-ratio:1/1) and (min-width:761px){#game.lab{width:min(95vw,max(320px,min(calc(47svh - 20.68px),calc(75svh - 320px))),560px)}}
+@media(max-width:760px) and (max-height:835px){
+ #game.lab{--sky:clamp(76px,calc(25svh - 112px),100px);--rest:395px;width:min(95vw,372px)}
+ .lab .sky{aspect-ratio:auto;height:var(--sky)}
+ .lab #road{width:clamp(238px,calc(100svh - var(--rest) - var(--sky)),100%);align-self:center}
+ .lab #lot{inset:5%}
+ .lab .key{font-size:clamp(10px,2.9vw,12px)}
+}
+@media(max-width:760px) and (max-height:765px){
+ #game.lab{--sky:clamp(48px,calc(25svh - 104px),84px);--rest:344px}
+ .lab #tip{font-size:12px;min-height:37px}
+}
+@media(max-width:760px) and (max-height:600px){.lab #tip{order:0}}
+/* F4: Handy im Querformat und flache Tablets – zwei Spalten, Spielfeld über die ganze Höhe */
+@media(orientation:landscape) and (max-height:500px),(min-width:761px) and (max-height:569px){
+ body{padding:5px}
+ #game,#game.lab{display:grid;grid-template-columns:minmax(0,1fr) calc(100svh - 104px);grid-template-rows:auto auto auto minmax(0,1fr) auto;gap:4px 10px;align-items:start;width:min(96vw,calc(100svh + 300px))}
+ .layout,.left,.right{display:contents}
+ nav{grid-area:1/1;margin:0}nav h2{font-size:20px}
+ #town{grid-area:2/1}#poster{display:none}
+ #queue{grid-area:3/1;padding:3px 8px;border-radius:12px}
+ #tip,.lab #tip{grid-area:4/1;align-self:stretch;min-height:36px;font-size:12px;padding:4px 8px}
+ footer{grid-area:5/1}
+ #bays,.lab #bays{grid-area:1/2;align-self:center;padding:0 4px;font-size:13px}
+ .slot,.lab .slot{height:36px}
+ #road,.lab #road{grid-area:2/2/6/2;width:100%}
+ .lab #lot{inset:6%}
+ .lab .sky{aspect-ratio:auto;height:clamp(40px,calc(100svh - 319px),100px);background-position:center bottom}
+ .lab .key{font-size:12px;padding:1px 0}.lab .key small{font-size:11px;display:inline}
+ .lab .line{min-height:40px;margin:2px 0}.lab #queue .line .person{width:7%}
+ .pair{margin:4px 0}.pass{padding:1px 0 3px}.people img{height:44px}.pass small{font-size:11px}.pass b{font-size:13px}
+ .pill{font-size:13px;padding:0 9px}
+ #dest{width:min(96vw,900px)}
+ .kicker{display:none}
+ #dest h1{font-size:34px}
+ #dest p{margin:2px 0 6px;font-size:14px}
+ #levels{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 14px;margin-bottom:8px}
+ #levels small{order:1;width:100%;margin:0;font-size:12px}
+ #choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+ .ticket{display:grid;grid-template-columns:42% 58%;padding:5px}
+ .picture{aspect-ratio:auto;height:84px;max-height:none;border-radius:12px 0 0 12px}
+ .picture small{top:auto;bottom:4px;left:4px;font-size:10px;padding:2px 5px}
+ .stub{margin:0 0 0 5px;padding:4px 4px 4px 8px;border-top:none;border-left:2px dashed #bda781;flex-direction:column;align-items:start;justify-content:center;gap:4px}
+ .stub .serif{font-size:24px}.stub small{font-size:11px}
+ .go{height:26px;width:26px;font-size:18px}
+ #lab,#garage{margin:10px 3px 0;font-size:13px}
+ dialog{max-width:min(620px,94vw);max-height:calc(100svh - 12px);padding:12px 18px}
+ dialog h2{font-size:24px}
+ dialog p{margin:8px 0;font-size:14px;line-height:1.4}
+ dialog.postcard[open]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:start;width:min(620px,94vw);max-height:calc(100svh - 12px);padding:10px 16px 12px}
+ .postcard .post-top{grid-column:1/3;margin-bottom:6px}
+ .postcard .post-picture{grid-column:1;grid-row:2/6;align-self:center;width:min(190px,calc(100svh - 130px));margin:0 4px}
+ .postcard h2,.postcard h3,.postcard p,.postcard .continue{grid-column:2}
+ .postcard h2{margin:0 0 5px;font-size:24px}
+ .postcard h3{padding-top:6px;font-size:15px}
+ .postcard p{margin:4px 0 8px;font-size:14px;line-height:1.35}
+ .portrait{padding:10px 20px}
+ .portrait .walker{height:min(240px,calc(100svh - 215px));margin:4px auto}
+ .portrait div{margin-bottom:8px}
+}
+@media(orientation:landscape) and (max-height:359px){
+ .lab .sky{display:none}
+ .people img{height:30px}
+ #dest h1{font-size:26px}
+ #levels{margin-bottom:4px}
+ #lab,#garage{margin-top:4px}
+}
 
 </style>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute"><defs><image id="castSheet" width="1254" height="1254"/><symbol id="guest0" viewBox="0 0 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest1" viewBox="313.5 0 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest2" viewBox="627 0 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest3" viewBox="940.5 0 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest4" viewBox="0 313.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest5" viewBox="313.5 313.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest6" viewBox="627 313.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest7" viewBox="940.5 313.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest8" viewBox="0 627 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest9" viewBox="313.5 627 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest10" viewBox="627 627 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest11" viewBox="940.5 627 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest12" viewBox="0 940.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest13" viewBox="313.5 940.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest14" viewBox="627 940.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol><symbol id="guest15" viewBox="940.5 940.5 313.5 313.5" overflow="hidden"><use href="#castSheet"/></symbol></defs></svg><main id="dest"><div class="kicker">KEKS.studio</div><h1>Fernweh</h1><p>In welcher Stadt fährst du heute?</p><div id="choices"></div><button id="lab" class="pill">Alle einsteigen!</button> <button id="garage" class="pill gold">Meine Garage · 9 Fahrzeuge</button></main>
@@ -707,7 +792,10 @@ const icons=[
 ]
 const badge=(t       )=>'<span class="mark" style="--c:'+colors[t]+'" aria-label="'+names[t]+'"><svg viewBox="0 0 24 24" fill="white">'+icons[t]+'</svg></span>'
 const dialog=el('dialog')
-let c=0,r=rides[0],s=initial(r),past        =[],locked=false
+let c=0,r=rides[0],s=initial(r),past        =[],locked=false,rush=false,keys=false
+const busy=(on        )=>{rush=false;el('game').classList.toggle('busy',on)}
+addEventListener('pointerdown',()=>{keys=false;if(locked)rush=true},true)
+addEventListener('keydown',()=>{keys=true},true)
 const originals=rides.map(r=>r.cars)
 const saved=new Map                                             ()
 const cache=new Map                      ()
@@ -739,6 +827,7 @@ function cityMenu(){
  el('game').hidden=true;el('dest').hidden=false
  el('choices').innerHTML=data.map(([name,model],i)=>'<button class="ticket" data-id="'+i+'"><span class="picture" style="background-image:url('+art['cities'+i]+')"><small>'+['Deutschland','Großbritannien','Italien'][i]+'</small></span><span class="stub"><span><span class="serif">'+name+'</span><small>'+model+'</small></span><span class="go">→</span></span></button>').join('')
  el('choices').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>labMode?startLab(false,i):begin(i,true))
+ if(!labMode)el('choices').querySelectorAll('.go').forEach((go,i)=>{try{if(localStorage.getItem('fernweh.klassisch.r1.'+i)==='1')go.textContent='✓'}catch{}})
  tour?.menu()
 }
 function begin(n       ,resume=false){
@@ -763,6 +852,7 @@ function draw(message=''){
  return '<button class="car" id="v'+i+'" aria-label="'+label(v.t)+', nach '+['oben','rechts','unten','links'][v.d]+'" style="left:'+a%5*20+'%;top:'+Math.floor(a/5)*20+'%;width:'+(hor?40:20)+'%;height:'+(hor?20:40)+'%;--r:'+v.d*90+'deg"><img draggable="false" alt="" src="'+car(i,(6+v.d*2)%8)+'">'+badge(v.t)+'<svg class="arrow" viewBox="0 0 28 28"><path d="M14 1L27 14H20V26H8V14H1Z" stroke="#142b36" stroke-width="2.5" stroke-linejoin="round" fill="white"/></svg></button>'
  }).join('')
  s.lot.forEach(i=>el('v'+i).onclick=()=>labMode?seatMove(i):move(i))
+ el('lot').querySelectorAll('img').forEach(im=>{if(!im.complete){const b=im.parentElement;b.classList.add('wait');im.onload=()=>b.classList.remove('wait')}})
  if(labMode)return paintLab(message)
  updateHelp()
  el('tip').textContent=message||(yes.length===2?'Nachbarziele! Tippe ein freies Fahrzeug mit einem der beiden Zeichen an.':'Finde das Zeichen für '+label(s.q[0])+'. Die Pfeile zeigen die Fahrtrichtung.')
@@ -778,7 +868,7 @@ function center(node        )      {
  return {x:b.left+b.width/2,y:b.top+b.height/2}
 }
 function motion(node            ,frames           ,duration       ,easing='ease-in-out'){
- return node.animate(frames,{duration,easing,fill:'forwards'}).finished
+ return node.animate(frames,{duration:rush?60:duration,easing,fill:'forwards'}).finished
 }
 async function showTrip(i       ,next      ,events           ,dock        ){
  const layer=document.createElement('div')
@@ -915,7 +1005,7 @@ async function move(i       ){
  const next=drive(r,s,i,events)
  if(!next)return mark(i,'stop','Beide Plätze sind belegt. Lass zuerst ein passendes Fahrzeug fahren.')
  if(!difficulty()&&!solve(r,next,cache))return mark(i,'stop','Danach steckst du fest. Probier ein anderes Fahrzeug oder nutze den Tipp.')
- locked=true
+ locked=true;busy(true)
  const key=document.activeElement===el('v'+i)
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
  try{
@@ -923,8 +1013,9 @@ async function move(i       ){
  }catch(error){console.error('Fahrt',error)}
  past.push(s)
  const count=s.q.length-next.q.length
- s=next;locked=false
+ s=next;locked=false;busy(false)
  draw(count===0?'Der Wagen wartet. Er fährt von selbst los, wenn seine Gruppe dran ist.':count>1?count+' Gruppen sind eingestiegen und abgefahren.':names[v.t]+' → '+label(v.t)+' · Eingestiegen!')
+ if(!s.q.length)try{localStorage.setItem('fernweh.klassisch.r1.'+c,'1')}catch{}
  if(!s.q.length)popup(data[c][0]+' geschafft!','Alle acht Gruppen sind unterwegs. '+data[c][6],[[c===2?'Nach Berlin':'Nach '+data[c+1][0],()=>begin((c+1)%3)],['Städte',cityMenu]])
  else if(!s.lot.some(j=>drive(r,s,j)))stuck()
  else if(key)el('v'+s.lot[0]).focus({preventScroll:true})
@@ -955,18 +1046,34 @@ let labMode=false
 const visitId=(city       )=>(tour?.id(city)??city)+100*difficulty()
 const visits=new Map                                                                     ()
 let passengers=fresh(),historyLab        =[]
+const openKey='fernweh.alle.r1.offen'
+const sound=(st     )=>!!st&&[st.lot,st.q,st.bays,st.filled,st.arrived].every(Array.isArray)&&st.bays.length===2&&st.filled.length===8&&st.arrived.length===4
+try{
+ for(const [id,v] of Object.entries     (JSON.parse(localStorage.getItem(openKey)||'{}')))
+  if(sound(v.state)&&Array.isArray(v.history)&&v.history.every(sound))visits.set(Number(id),{state:v.state,history:v.history,budget:{tips:v.budget?.tips??Infinity,undos:v.budget?.undos??Infinity},seen:new Set(v.seen)})
+}catch{}
+function keep(){
+ try{
+  const all=JSON.parse(localStorage.getItem(openKey)||'{}'),id=visitId(c)
+  if(historyLab.length&&passengers.q.length&&passengers.lot.some(i=>loadSeats(passengers,i)))all[id]={state:passengers,history:historyLab,budget,seen:[...discovered[c]]}
+  else delete all[id]
+  if(Object.keys(all).length)localStorage.setItem(openKey,JSON.stringify(all))
+  else localStorage.removeItem(openKey)
+ }catch{}
+}
 let originalLine         =[],byGoal           =[],totals         =[],seatLimits         =[],total=0
 const count=(a         )=>a.reduce((x,y)=>x+y,0)
 function startLab(reset=false,city=c){
  labMode=true
  c=city;r=rides[c]
  const id=visitId(c)
- const visit=visits.get(id)
+ let visit=visits.get(id)
  visits.delete(id)
  const route=tour?.route(c)
  r.cars=route?.cars??originals[c]
  const start=fresh(c)
  if(route)start.q=route.q.slice()
+ if(visit&&(visit.state.city!==c||String(visit.state.q)!==String(start.q.slice(-visit.state.q.length))))visit=undefined
  passengers=reset||!visit?.state.q.length?start:visit.state
  budget=passengers===visit?.state?visit.budget:allowance()
  discovered[c]=passengers===visit?.state?visit.seen:new Set()
@@ -992,6 +1099,7 @@ function guest(t       ,n       ){
 function drawLab(message=''){
  s={lot:passengers.lot,q:passengers.q,bays:[]}
  draw(message)
+ keep()
 }
 function inspectGuest(n       ){
  if(locked)return
@@ -1060,9 +1168,10 @@ function paintLab(msg       ){
   const key=el('v'+i)
   key.insertAdjacentHTML('beforeend','<small class="seats">'+seatLimits[i]+'</small>')
   key.setAttribute('aria-label',key.getAttribute('aria-label')+', '+seatLimits[i]+' Plätze')
+  if(r.cars[i].t===passengers.q[0])key.classList.add('next')
  }
  updateHelp()
- el('tip').textContent=msg||(!passengers.q.length?'Alle sind angekommen!':historyLab.length?'Als Nächstes geht’s zur Station '+label(passengers.q[0])+'.':!tour&&c===0?'Starte mit dem Bus ♫ oben rechts.':'Finde einen freien Wagen für '+label(passengers.q[0])+'.')
+ el('tip').textContent=msg||(!passengers.q.length?'Alle sind angekommen!':(passengers.lot.some(i=>r.cars[i].t===passengers.q[0]&&blocker(r,s,i)===undefined)?'Der erste Gast will zum Ziel „'+label(passengers.q[0])+'“. Tippe einen freien Wagen mit diesem Zeichen an.':'Der Wagen für „'+label(passengers.q[0])+'“ ist zugeparkt. Fahre zuerst einen anderen Wagen an einen Halt.'))
 }
 function labHint(){
  const i=seatPlan(passengers)?.[0]
@@ -1072,7 +1181,7 @@ function labHint(){
 }
 
 function labHelp(){
- popup('Alle einsteigen!','Die Zahl am Fahrzeug zeigt seine Plätze. Tippe auf einen Wagen mit freier Ausfahrt. Zwei Wagen können gleichzeitig halten.<br><br>Links beginnt die Schlange. Tippe auf eine Figur, um sie und ihr Ziel genauer anzusehen. Jede Person steigt nur beim passenden Zeichen ein. Erst wenn alle Plätze belegt sind, fährt der Wagen zum Ziel. Ein halb voller Bus wartet auf weitere Gäste.<br><br>Tippe oben auf einen Ort, um seine Postkarte zu lesen.<br><br>Bring alle '+total+' Gäste zu den vier Zielen in '+data[c][0]+'.',[['Weiter',()=>{}]])
+ popup('Alle einsteigen!','Die Zahl am Fahrzeug zeigt seine Plätze. Tippe auf einen Wagen mit freier Ausfahrt. Zwei Wagen können gleichzeitig halten.<br><br>Links beginnt die Schlange. Tippe auf eine Figur, um sie und ihr Ziel genauer anzusehen. Jede Person steigt nur beim passenden Zeichen ein. Erst wenn alle Plätze belegt sind, fährt der Wagen zum Ziel. Ein halb voller Bus wartet auf weitere Gäste.<br><br>Tippe auf einen der vier Orte, um seine Postkarte zu lesen.<br><br>Bring alle '+total+' Gäste zu den vier Zielen in '+data[c][0]+'.',[['Weiter',()=>{}]])
 }
 async function animatedBoarding(i       ,events            ){
  const state=structuredClone(passengers),k=state.bays.indexOf(null)
@@ -1116,19 +1225,26 @@ async function seatMove(i       ){
  const events            =[],next=loadSeats(passengers,i,events)
  if(!next)return stuck()
  if(!difficulty()&&!seatPlan(next))return mark(i,'stop','Danach kommst du nicht mehr ans Ziel. Probiere einen anderen Wagen.')
- locked=true
+ locked=true;busy(true)
+ const key=keys&&document.activeElement===el('v'+i)
  try{
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)await animatedBoarding(i,events)
  }catch(err){console.error('Einstieg',err)}
- historyLab.push(passengers);passengers=next;locked=false
+ historyLab.push(passengers);passengers=next;locked=false;busy(false)
  const left=seatLimits[i]-next.filled[i]
- const note=left?label(r.cars[i].t)+' · Noch '+left+' '+(left===1?'Platz':'Plätze')+' frei. Der Wagen wartet.':count(next.arrived)+' von '+total+' Gästen sind am Ziel.'
+ const note=!events.length&&next.bays.includes(null)?'Niemand steigt ein. Der erste Gast will zum Ziel „'+label(next.q[0])+'“. Nur noch ein Halt ist frei.':left?label(r.cars[i].t)+' · Noch '+left+' '+(left===1?'Platz':'Plätze')+' frei. Der Wagen wartet.':count(next.arrived)+' von '+total+' Gästen sind am Ziel.'
  drawLab(note)
+ if(key&&next.q.length)el('v'+next.lot[0])?.focus({preventScroll:true})
  const completed=events.filter(e=>e.full&&next.arrived[e.type]===totals[e.type]&&!discovered[c].has(e.type)).map(e=>e.type)
  showArrivals([...new Set(completed)])
 
 }
 el('lab').onclick=()=>{labMode=!labMode;cityMenu()}
+addEventListener('load',()=>{
+ const list=[art.cast,...[0,1,2].flatMap(n=>[art[data[n][0].toLowerCase()],...[0,1,2].flatMap(m=>[0,2,4,6].map(k=>art['car'+(n*3+m)+'_'+k]))])]
+ const next=()=>{const src=list.shift();if(!src)return;const img=new Image();img.onload=img.onerror=next;img.src=src}
+ next()
+})
 const entryCity=data.findIndex(([name])=>name.toLowerCase()===(location.hash.slice(1)||location.pathname.split('/').filter(Boolean).at(-1)))
 if(tour)labMode=true
 if(entryCity>=0)startLab(false,entryCity)
