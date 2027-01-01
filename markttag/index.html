@@ -10,10 +10,11 @@ body{margin:0;min-height:calc(100svh - 44.0px);display:grid;place-items:center;b
 body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(#12353773,#092e2bd9),var(--view) center/cover;filter:blur(7px);transform:scale(1.05);clip-path:inset(2.2%)}
 h1,h2,h3,p{margin:0}
 h1,h2,h3,strong{font-weight:950;line-height:1.04;letter-spacing:-.04em}
-button{color:inherit;background:none;border:none;padding:0;cursor:pointer;font:inherit;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;border-radius:14px;transition:scale .15s,background .18s}
+button{color:inherit;background:none;border:none;padding:0;cursor:pointer;font:inherit;touch-action:manipulation;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:14px;transition:scale .15s,background .18s}
 button:active{scale:.95}
 button:focus-visible{outline:3px solid #fe9d2c;outline-offset:-3px}
 button:disabled{opacity:.42;cursor:default}
+button:empty{visibility:hidden}
 img,svg{pointer-events:none;user-select:none;object-fit:contain}
 svg{height:1.35em;width:1.35em;vertical-align:middle;flex-shrink:0}
 main{width:min(95%,1010px);margin:16px auto}
@@ -26,7 +27,7 @@ h1{font-size:42px;text-shadow:0 3px #15343291}
 .tag{color:#ffe7a7;display:block;font-weight:800;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 header button{border:1px solid #fff6;box-shadow:0 2px 6px #0001;background:#0b3736bb;border-radius:32px;padding:0 17px;color:#fffae7}
 header button svg{color:#ffcf64}
-#help{width:43px;padding:0;font-size:22px;font-weight:900}
+#help{width:44px;padding:0;font-size:22px;font-weight:900}
 #case{background:var(--cream);padding:14px;border-radius:30px;box-shadow:0 5px #dfc79c,0 19px 42px #082a2788;display:grid;grid-template-columns:34% 1fr;gap:15px}
 aside{display:flex;flex-direction:column;min-width:0}
 #scene{position:relative;min-height:206px;flex:1;background:linear-gradient(transparent 35%,#092c2bdb),var(--view) center/cover;border-radius:19px;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;color:white}
@@ -34,28 +35,29 @@ aside{display:flex;flex-direction:column;min-width:0}
 .awning i{flex:1;border-radius:0 0 50% 50%;background:linear-gradient(#cb3b2a,#ea5944 58%,#ff7b5b 63%,#ca3b2e 69%,#a63028);border-bottom:2px solid #8e2c22}
 .awning i:nth-child(even){background:linear-gradient(#f3ddae,#fff6d8 62%,#d1b480 68%,#ffebc1);border-color:#c3a778}
 #scene .between{width:100%;margin-bottom:20px;padding:0 10px}
-.arrow{border-radius:50%;background:#102e2db8;width:40px;min-height:40px}
-#destination{display:block;text-shadow:0 2px 5px #092926;min-height:0}
-#destination small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:11px;color:#fff4be;margin-bottom:5px;font-weight:900}
+.arrow{border-radius:50%;background:#102e2db8;width:44px;min-height:44px}
+#destination{display:block;text-shadow:0 2px 5px #092926;min-height:44px}
+#destination small{display:block;letter-spacing:.18em;text-transform:uppercase;font-size:13px;color:#fff4be;margin-bottom:5px;font-weight:900;text-shadow:0 1px 2px #092926,0 0 7px #092926,0 0 14px #092926}
 #destination strong{font-size:clamp(23px,2.7vw,32px)}
 #destination svg{height:18px;width:18px}
 #levels{background:#e8dfc7;border-radius:15px;padding:4px;gap:3px;margin:14px 0}
-#levels button{flex:1;font-size:15px;font-weight:850;gap:3px;min-height:38px;border-radius:11px}
+#levels button{flex:1;font-size:15px;font-weight:850;gap:3px;min-height:44px;border-radius:11px}
 #levels [aria-pressed=true]{color:white;background:var(--sea);box-shadow:0 2px 3px #00352d30}
 .progress{padding:1px 5px}
 .progress strong{font-size:20px}
 #total{font-weight:850;font-size:14px;color:#346c60}
 .track{margin-top:9px;height:11px;border-radius:9px;background:#e4ddc8;box-shadow:inset 0 2px #c9b9915c}
-#bar{height:100%;border-radius:9px;background:linear-gradient(#ffce54,#ef9627);transition:width .34s}
+#bar{width:0;height:100%;border-radius:9px;background:linear-gradient(#ffce54,#ef9627);transition:width .34s}
 #stall{gap:12px;position:relative;background:#f4e9cb;min-height:92px;margin-top:18px;width:100%;padding:10px 12px;border:1px solid #ead8af;text-align:left;justify-content:flex-start;border-radius:17px}
 #stall img{width:24%;height:68px;filter:drop-shadow(1px 3px 2px #693f172e)}
-#stall span{font-size:13px;font-weight:700;color:#81582c}
+#stall span{font-size:14px;font-weight:700;color:#81582c}
 #stall b{display:block;font-size:18px;color:var(--ink);line-height:1.2}
 #stall i{margin-left:auto;background:#fff9e6;width:26px;height:26px;flex:none;text-align:center;border-radius:50%;font-weight:900;font-style:normal;line-height:26px}
 .play{display:flex;flex-direction:column;min-width:0}
 #felt{position:relative;isolation:isolate;border-radius:20px;padding:15px 19px 18px;background:radial-gradient(ellipse at 50% 43%,#287469,#0d504b 83%);box-shadow:inset 0 4px 11px #082d29a6,0 2px #fff;display:grid;place-items:center;flex:1}
 #felt:before{content:"";position:absolute;inset:8px;z-index:-1;border:1.5px solid #e8c37886;outline:1px dashed #eece8650;outline-offset:3px;border-radius:15px;background:repeating-linear-gradient(45deg,transparent 0 2px,#ffffff03 2px 3px),repeating-linear-gradient(-45deg,transparent 0 2px,#0b282103 2px 3px)}
 #board{width:min(100%,max(465px,calc(72svh - 31.68px)));position:relative;aspect-ratio:1.29;margin:auto;user-select:none;container-type:inline-size}
+#board:empty:before{content:"Der Markt wird aufgebaut …";position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:var(--cream);font-size:17px}
 .tile{position:absolute;min-height:0;isolation:isolate;--edge:clamp(5px,1.35cqw,9px);border-radius:13%;background:#92764f;box-shadow:0 2px 2px #23170582,1px 5px 6px #05261bb0;transition:filter .2s,translate .2s,scale .16s}
 .tile:before,.tile:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1}
 .tile:before{background:linear-gradient(#f4e4ae 70%,#d5b67c 91%,#b08751 92%,#efd89b 98%);border:1px solid #9a814e}
@@ -77,7 +79,7 @@ aside{display:flex;flex-direction:column;min-width:0}
 dialog{background:var(--cream);border:none;border-radius:26px;padding:19px;color:inherit;width:min(94%,458px);max-height:calc(92svh - 40.48px);box-shadow:0 18px 62px #0a242566;overscroll-behavior:contain}
 dialog::backdrop{background:#062923bf;backdrop-filter:blur(5px)}
 .title{gap:10px;margin-bottom:14px}
-#close{background:#eee3c7;font-weight:900;font-size:22px;border-radius:50%;width:40px;min-height:40px;flex-shrink:0}
+#close{background:#eee3c7;font-weight:900;font-size:22px;border-radius:50%;width:44px;min-height:44px;flex-shrink:0}
 h2{font-size:27px}
 dialog p{margin:10px 0;line-height:1.43;font-weight:550}
 .primary{min-height:47px;font-weight:900;width:100%;margin:12px 0 5px}
@@ -96,7 +98,7 @@ dialog p{margin:10px 0;line-height:1.43;font-weight:550}
 .postcard img{position:absolute;bottom:-14px;left:8px;width:32%;height:76%;filter:drop-shadow(2px 0 white) drop-shadow(-2px -2px white) drop-shadow(0 4px 3px #38260850);animation:pop .46s}
 .postcard b{position:absolute;bottom:10px;right:9px;border-radius:30px;padding:5px 10px;background:#113b37df;color:#fff;text-align:center;font-size:14px}
 .goods{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0}
-.goods div{background:#f3e7c9;border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;line-height:1.15;overflow-wrap:anywhere}
+.goods div{background:#f3e7c9;border-radius:10px;padding:6px 2px;text-align:center;font-size:12px;line-height:1.15;overflow-wrap:anywhere;hyphens:auto}
 .goods img{display:block;margin:auto auto 4px;width:85%;height:45px}
 .fly{position:fixed;pointer-events:none;z-index:90}
 .confetti{position:absolute;z-index:2;pointer-events:none;top:-8px;width:7px;height:11px;animation:rain 1.35s both}
@@ -107,14 +109,14 @@ dialog p{margin:10px 0;line-height:1.43;font-weight:550}
 .deal{animation:fan .3s backwards}
 @media(hover:hover){.tile:not(.blocked):hover{translate:0 -4%;filter:brightness(1.04)}button:not(.tile):enabled:hover{filter:brightness(.95)}}
 @media(max-width:850px){
- main{min-width:0;width:min(100vw,550px);margin:4px auto 10px}
+ main{min-width:0;width:min(100vw,max(550px,min(100vw - 32px,calc(100svh - 444px))));margin:4px auto 10px}
  header{margin:0 10px 8px}
  header div{gap:6px}
  #logo{width:47px;height:45px}
  h1{font-size:30px}
- .tag{font-size:9px;white-space:nowrap;letter-spacing:.11em}
- header button{font-size:14px;padding:0 10px;min-height:37px}
- #help{width:37px;font-size:19px}
+ .tag{font-size:11px;white-space:nowrap;letter-spacing:.07em}
+ header button{font-size:14px;padding:0 10px}
+ #help{font-size:19px}
  #case{display:block;padding:9px 10px;border-radius:20px}
  #scene{min-height:0;height:clamp(86px,calc(16svh - 7.04px),148px);border-radius:14px}
  .awning{height:18px}
@@ -124,52 +126,92 @@ dialog p{margin:10px 0;line-height:1.43;font-weight:550}
  aside{display:grid;grid-template-columns:1.9fr 1fr;gap:10px;align-items:center;margin-bottom:9px}
  #scene{grid-column:span 2}
  #levels{margin:0;padding:3px;gap:1px}
- #levels button{min-height:35px;font-size:13px}
+ #levels button{font-size:14px}
  .progress{padding:0 2px}
  .progress strong{font-size:14px}
  #total{display:none}
  .track{height:7px;margin-top:5px}
  #felt{padding:12px 12px 15px;border-radius:15px}
- #board{width:100%;aspect-ratio:1}
+ #board{width:min(100%,max(262px,calc(100svh - 324px - clamp(86px,calc(16svh - 7.04px),148px))));aspect-ratio:1}
  #felt:before{inset:6px;border-radius:10px}
  #status{min-height:50px;font-size:14px}
  .tools{gap:6px}
  .tools button{font-size:14px;gap:4px;min-height:44px}
- .tools #restart{flex:0 0 39px}
+ .tools #restart{flex:0 0 44px}
 }
 @media(max-width:380px),(max-width:850px) and (max-height:760px){
  #case{padding:7px}
- #scene{height:clamp(70px,calc(calc(100svh - 44.0px) - 548px),106px)}
+ #scene{height:clamp(58px,calc(100svh - 300px - min(100vw - 32px,max(262px,100svh - 373px))),106px)}
  #scene .between{margin-bottom:6px}
  .awning{height:13px}
  #destination strong{font-size:22px}
- #destination small{font-size:10px;margin-bottom:2px}
+ #destination small{font-size:13px;margin-bottom:1px}
  aside{gap:6px;margin-bottom:6px}
- #levels button{min-height:31px;font-size:12px}
- .progress strong{font-size:13px}
  #felt{padding:9px 9px 13px}
- #board{width:min(100%,max(262px,calc(calc(100svh - 44.0px) - 329px)))}
- .tools button{font-size:12px;gap:3px;min-height:42px}
- #status{min-height:42px;font-size:13px;padding:4px 0}
+ #board{--h:min(100vw - 32px,max(262px,100svh - 373px));width:min(100%,calc(var(--h)*1.08));height:var(--h);aspect-ratio:auto}
+ .tools button{gap:3px}
+ #status{min-height:44px;padding:4px 0}
  header{margin:0 7px 6px}
  h1{font-size:25px}
  #logo{width:38px;height:40px}
- #book{font-size:12px}
- #help{width:34px;min-height:34px}
+ dialog{padding:14px;max-height:calc(100svh - 20px)}
+ dialog p{margin:6px 0;line-height:1.33}
+ .title{margin-bottom:6px}
+ .primary{margin:8px 0 3px}
 }
 @media(max-width:445px){
  #book span{display:none}
+ .goods{grid-template-columns:repeat(3,1fr)}
+ .goods div{padding:6px 0}
  #book{padding:0 10px;gap:4px}
  header div{gap:5px}
 }
 @media(max-width:350px){
- #levels button{font-size:11px}
+ #levels button{font-size:13px}
  header div{gap:4px}
  .tools{gap:4px}
- .tools button{font-size:11px}
- #status{font-size:12px}
- #board{width:min(100%,max(254px,calc(calc(100svh - 44.0px) - 329px)))}
+ .tools button{font-size:13px}
+ #status{font-size:13px}
+ #board{--h:min(100vw - 32px,max(254px,100svh - 373px))}
 }
+@media(orientation:landscape) and (max-height:500px){
+ :root{--b:calc(100svh - 89px);--t:96px;--x:min(calc(var(--b)*1.3 + 18px),calc(100vw - var(--t) - 268px))}
+ main{position:relative;min-width:0;width:min(100%,calc(var(--x) + var(--t) + 328px));margin:3px auto 8px}
+ header{position:absolute;z-index:1;top:6px;left:10px;right:calc(var(--x) + var(--t) + 26px);margin:0;color:var(--ink)}
+ header div{gap:5px}
+ #logo,.tag,#book span,#total,#stall{display:none}
+ h1{font-size:22px;text-shadow:none}
+ header button{font-size:14px;padding:0 10px}
+ #book{gap:4px}
+ #help{font-size:19px}
+ #case{display:grid;grid-template:44px minmax(0,1fr) auto auto auto/minmax(0,1fr) var(--x) var(--t);gap:5px 8px;padding:6px;border-radius:20px}
+ aside,.play{display:contents}
+ #scene{grid-area:2/1;height:auto;min-height:48px;border-radius:14px}
+ .awning{height:13px}
+ #scene .between{margin-bottom:2px;padding:0 6px}
+ #destination strong{font-size:22px}
+ #destination small{font-size:13px;margin-bottom:1px}
+ #levels{grid-area:3/1;margin:0;padding:3px;gap:1px}
+ #levels button{font-size:14px}
+ .progress{grid-area:4/1;padding:0 2px}
+ .progress strong{font-size:14px}
+ .track{height:7px;margin-top:4px}
+ #status{grid-area:5/1;min-height:61px;font-size:14px;padding:4px 0}
+ #felt{grid-area:1/2/-1/3;padding:9px 9px 13px;border-radius:15px}
+ #felt:before{inset:6px;border-radius:10px}
+ #board{width:100%;height:var(--b);aspect-ratio:auto}
+ .tools{grid-area:1/3/-1/4;flex-direction:column;align-items:stretch;gap:6px}
+ .tools button,.tools #restart{flex:1;font-size:14px;gap:4px;margin:0 0 3px}
+ dialog{padding:14px;width:min(94%,600px);max-height:calc(100svh - 16px)}
+ dialog p{margin:6px 0;line-height:1.33}
+ .title{margin-bottom:6px}
+ .primary{margin:8px 0 3px}
+ .postcard{float:left;width:40%;aspect-ratio:1.5;margin:0 14px 14px 0}
+ .goods{clear:both}
+ #places{grid-template-columns:repeat(3,1fr)}
+ #shelf{grid-template-columns:1fr 1fr}
+}
+@media(orientation:landscape) and (max-height:328px){#destination small{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <body><main>
@@ -353,7 +395,7 @@ function render(animate=false){
   el.setAttribute('aria-label',m.goods[v]+', '+(open?'frei':covered(shape,r.a,i)?'verdeckt':'eingeschlossen')+', Ebene '+(shape[i].z+1))
   el.tabIndex=covered(shape,r.a,i)?-1:0
  })
- if(!size)say('Alle Paare gefunden! Deine Marktkarte ist fertig.')
+ if(!size)say('Alle Paare gefunden! Dein Stern steht im Marktbuch.')
  else if(!moves.length)say('Kein Paar frei. Mische die übrigen Steine oder gehe einen Zug zurück.',true)
  else say(size===shape.length?'Finde zwei gleiche helle Steine. Links oder rechts muss eine Seite frei sein.':'Wähle zwei gleiche freie Steine.')
 }
@@ -398,15 +440,16 @@ function pick(i){
   say((swap?'Neu gewählt · ':'')+m.goods[r.a[i]]+(can?' – finde das zweite freie Motiv.':' – gerade ist kein passender Stein frei.'))
   return
  }
- const j=chosen,name=m.goods[r.a[i]]
+ const j=chosen,name=m.goods[r.a[i]],keys=buttons[i].matches(':focus-visible')
  remember();fly(i,j);select(-1)
  r.a[i]=r.a[j]=-1
  render()
- if(!remaining(r.a)){delay=setTimeout(()=>award(),matchMedia('(prefers-reduced-motion: reduce)').matches?0:510)}
+ if(keys)(buttons.find((el,k)=>k>i&&free(shape,r.a,k))||buttons.find((el,k)=>free(shape,r.a,k)))?.focus()
+ if(!remaining(r.a)){delay=setTimeout(()=>{delay=0;award()},matchMedia('(prefers-reduced-motion: reduce)').matches?0:510)}
  else if(pairs(shape,r.a).length)say(name+' im Korb! '+remaining(r.a)/2+(remaining(r.a)===2?' Paar fehlt noch.':' Paare fehlen noch.'))
 }
 function hint(){
- if(!remaining(r.a))return award()
+ if(!remaining(r.a)){const next=upcoming(),fresh=delay;clearTimeout(delay);delay=0;return next===undefined||fresh?award():start(next)}
  clean();select(-1)
  const route=solve(shape,r.a)
  if(!route){$('mix').classList.add('needed');say('Kein sicherer Weg gefunden. Mische die übrigen Steine oder nimm einen Zug zurück.',true);return}
@@ -449,8 +492,9 @@ function info(k,fromBook=false){
  const v=markets[k]
  modal(v.city,postcard(k)+'<div class="goods">'+v.goods.map((name,i)=>'<div>'+img(k,i)+name+'</div>').join('')+'</div>',fromBook?'Zurück zum Marktbuch':'Zurück zum Spiel',fromBook?book:null)
 }
+const upcoming=()=>Array.from({length:18},(_,k)=>3*((c+1+k)%6)+(tier+Math.floor(k/6))%3).find(i=>!data.rounds[i].won)
 function award(){
- const next=Array.from({length:18},(_,k)=>3*((c+1+k)%6)+(tier+Math.floor(k/6))%3).find(i=>!data.rounds[i].won)
+ const next=upcoming()
  const complete=next===undefined
  modal(complete?'Alle 18 Sterne!':'Markt abgeräumt!',postcard(c)+'<p><b>'+names[tier]+' · '+shape.length/2+' Paare · '+marks(c)+'</b></p>',complete?'Zum Marktbuch':'Weiter · '+markets[Math.floor(next/3)].city+' / '+names[next%3],()=>complete?book():start(next))
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -470,7 +514,7 @@ $('prev').onclick=()=>start((id+15)%18)
 $('next').onclick=()=>start((id+3)%18)
 $('mix').onclick=mix
 $('undo').onclick=()=>{if(!r.history.length)return;select(-1);Object.assign(r,r.history.pop());render()}
-$('restart').onclick=()=>modal('Neu starten?','<p>Du legst diese Runde noch einmal von Anfang an. Deine Sterne bleiben erhalten.</p>','Neu starten',()=>{data.rounds[id]={...initial(id),won:r.won};start(id)})
+$('restart').onclick=()=>modal('Neu starten?','<p>Du beginnst diese Runde noch einmal von vorn. Deine Sterne bleiben erhalten.</p>','Neu starten',()=>{data.rounds[id]={...initial(id),won:r.won};start(id)})
 $('hint').onclick=hint
 $('close').onclick=()=>$('dialog').close()
 $('destination').onclick=places
